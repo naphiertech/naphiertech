@@ -13,8 +13,8 @@
 
 <!-- Status Badges -->
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=bagatata05&style=for-the-badge&color=00ff41&label=PROFILE+VIEWS&labelColor=0d1117" alt="Profile Views"/>
-  <img src="https://img.shields.io/github/followers/bagatata05?label=Followers&style=for-the-badge&color=00ff41&labelColor=0d1117" alt="Followers"/>
+  <img src="https://komarev.com/ghpvc/?username=naphiertech&style=for-the-badge&color=00ff41&label=PROFILE+VIEWS&labelColor=0d1117" alt="Profile Views"/>
+  <img src="https://img.shields.io/github/followers/naphiertech?label=Followers&style=for-the-badge&color=00ff41&labelColor=0d1117" alt="Followers"/>
   <a href="https://naphier-portfolio.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-LIVE-00ff41?style=for-the-badge&logo=vercel&logoColor=00ff41&labelColor=0d1117" alt="Portfolio"/></a>
   <img src="https://img.shields.io/badge/Status-Building%20%26%20Shipping-00ff41?style=for-the-badge&labelColor=0d1117" alt="Status"/>
   <img src="https://img.shields.io/badge/Location-Philippines%20%F0%9F%87%B5%F0%9F%87%AD-00ff41?style=for-the-badge&labelColor=0d1117" alt="Location"/>
@@ -33,7 +33,7 @@
 ```json
 {
   "name": "Naphier Awalie",
-  "alias": "bagatata05",
+  "alias": "naphiertech",
   "role": "IT Student · Full Stack Developer",
   "location": "Philippines 🇵🇭",
   "focus": ["Web Development", "Mobile Applications", "UI/UX & Motion Design"],
@@ -139,13 +139,13 @@
 
 <div align="center">
 
-### 🎫 [MKB-supabase](https://github.com/bagatata05/MKB-supabase) — Rider Attendance Monitoring & Geofence System
+### 🎫 [MKB-supabase](https://github.com/naphiertech/MKB-supabase) — Rider Attendance Monitoring & Geofence System
 
 *A full-stack rider attendance monitoring and geofencing platform built with Next.js/React, Vite, Supabase, and TensorFlow for AI facial recognition and real-time location validation.*
 
 <br/>
 
-<a href="https://github.com/bagatata05/MKB-supabase"><img src="https://img.shields.io/badge/Status-Active-00ff41?style=for-the-badge&labelColor=0d1117"/></a>
+<a href="https://github.com/naphiertech/MKB-supabase"><img src="https://img.shields.io/badge/Status-Active-00ff41?style=for-the-badge&labelColor=0d1117"/></a>
 <a href="https://mkb-dashboard-hazel.vercel.app"><img src="https://img.shields.io/badge/Live_Demo-Visit_Dashboard-00ff41?style=for-the-badge&logo=vercel&logoColor=00ff41&labelColor=0d1117"/></a>
 
 <br/><br/>
@@ -175,13 +175,14 @@
 
 <div align="center">
 
-|     | Repository                                                                       | Description                                                                      | Primary Stack        | Stars |
-| :-: | :------------------------------------------------------------------------------- | :------------------------------------------------------------------------------- | :------------------- | :---: |
-| 📒  | [**quicknotes**](https://github.com/bagatata05/quicknotes)                       | Modern note-taking mobile application with Material 3 design                     | `Flutter` `Dart`     | ⭐ 4  |
-| 💰  | [**budgetbuddy**](https://github.com/bagatata05/budgetbuddy)                     | Personal expense tracker with interactive visual analytics                       | `Flutter` `Dart`     | ⭐ 2  |
-| 💼  | [**freelance-marketplace**](https://github.com/bagatata05/freelance-marketplace) | Full freelance platform featuring projects, escrow payments & profile management | `React` `TypeScript` | ⭐ 1  |
-| 🏢  | [**OnlineBusinessPermit**](https://github.com/bagatata05/OnlineBusinessPermit)   | Automated web system for local business permit applications & renewals           | `PHP` `MySQL`        | ⭐ 1  |
-| 🏥  | [**healthcheck**](https://github.com/bagatata05/healthcheck)                     | Vital signs monitoring application with health metrics tracking                  | `Flutter` `Dart`     | ⭐ 1  |
+|     | Repository                                                                 | Description                                                                          | Primary Stack                           | Stars |
+| :-: | :------------------------------------------------------------------------- | :----------------------------------------------------------------------------------- | :-------------------------------------- | :---: |
+| 🎫  | [**MKB-supabase**](https://github.com/naphiertech/MKB-supabase)             | Rider Attendance Monitoring & Geofence System with AI facial recognition             | `TypeScript` `React` `Supabase` `TensorFlow` | ⭐ 1  |
+| 📦  | [**ASSETLINK-supabase**](https://github.com/naphiertech/ASSETLINK-supabase) | Enterprise asset management & tracking system built with Supabase backend            | `JavaScript` `Supabase` `Node.js`       | ⭐ 1  |
+| 🎬  | [**MovieStream**](https://github.com/naphiertech/MovieStream)               | Web video streaming platform & content player application                            | `TypeScript` `React` `Next.js`          | ⭐ 1  |
+| ⛩️  | [**napime**](https://github.com/naphiertech/napime)                         | Anime discovery, search & tracking web application                                   | `TypeScript` `React`                    | ⭐ 1  |
+| 🎨  | [**PortfolioInspired**](https://github.com/naphiertech/PortfolioInspired)   | Interactive developer portfolio design & showcase interface                          | `TypeScript` `React` `GSAP`             | ⭐ 1  |
+| 💼  | [**Naph2ndPortfolio**](https://github.com/naphiertech/Naph2ndPortfolio)     | Modern full-stack portfolio application with smooth micro-animations                 | `TypeScript` `Next.js` `Tailwind`       | ⭐ 1  |
 
 </div>
 
@@ -237,7 +238,7 @@ Deploy early, collect real user feedback, monitor metrics, and continuously refi
 class Developer:
     def __init__(self):
         self.name = "Naphier Awalie"
-        self.handle = "bagatata05"
+        self.handle = "naphiertech"
         self.location = "Philippines 🇵🇭"
         self.status = "🟢 Building & Learning"
 
@@ -271,9 +272,9 @@ class Developer:
 
 <a href="https://naphier-portfolio.vercel.app/"><img src="https://img.shields.io/badge/🌐_Portfolio-Visit_Website-00ff41?style=for-the-badge&labelColor=0d1117" alt="Portfolio"/></a>
 <a href="https://facebook.com/naph05"><img src="https://img.shields.io/badge/Facebook-naph05-1877F2?style=for-the-badge&logo=facebook&logoColor=white&labelColor=0d1117" alt="Facebook"/></a>
-<a href="https://instagram.com/bagatata05"><img src="https://img.shields.io/badge/Instagram-bagatata05-E4405F?style=for-the-badge&logo=instagram&logoColor=white&labelColor=0d1117" alt="Instagram"/></a>
+<a href="https://instagram.com/naphiertech"><img src="https://img.shields.io/badge/Instagram-naphiertech-E4405F?style=for-the-badge&logo=instagram&logoColor=white&labelColor=0d1117" alt="Instagram"/></a>
 <a href="https://tiktok.com/@laggingywll"><img src="https://img.shields.io/badge/TikTok-laggingywll-000000?style=for-the-badge&logo=tiktok&logoColor=white&labelColor=111111" alt="TikTok"/></a>
-<a href="https://x.com/bagatata05"><img src="https://img.shields.io/badge/X-bagatata05-ffffff?style=for-the-badge&logo=x&logoColor=white&labelColor=0d1117" alt="X"/></a>
+<a href="https://x.com/naphiertech"><img src="https://img.shields.io/badge/X-naphiertech-ffffff?style=for-the-badge&logo=x&logoColor=white&labelColor=0d1117" alt="X"/></a>
 
 </div>
 
