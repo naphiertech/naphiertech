@@ -171,29 +171,6 @@
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%"/>
 
-## <img src="https://media.giphy.com/media/iY8CRBdQXODJSCERIr/giphy.gif" width="26"> &nbsp;`$ git log --stats`
-
-<div align="center">
-
-<img height="180em" src="https://github-readme-stats-blue-gamma-77.vercel.app/api?username=bagatata05&show_icons=true&theme=github_dark&include_all_commits=true&count_private=true&hide_border=false&border_color=00ff4130&bg_color=0d1117&title_color=00ff41&icon_color=00ff41&text_color=c9d1d9&ring_color=00ff41"/>
-<img height="180em" src="https://github-readme-stats-blue-gamma-77.vercel.app/api/top-langs/?username=bagatata05&layout=compact&langs_count=8&theme=github_dark&hide_border=false&border_color=00ff4130&bg_color=0d1117&title_color=00ff41&text_color=c9d1d9"/>
-
-<br/><br/>
-
-<img src="https://streak-stats.demolab.com?user=bagatata05&theme=dark&hide_border=false&border=00ff4130&background=0D1117&stroke=00ff41&ring=00ff41&fire=00ff41&currStreakNum=ffffff&sideNums=ffffff&currStreakLabel=00ff41&sideLabels=888888&dates=666666" width="82%"/>
-
-<br/><br/>
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=bagatata05&bg_color=0d1117&color=00ff41&line=00ff41&point=ffffff&area_color=00ff4133&area=true&hide_border=true" width="100%"/>
-
-<br/>
-
-<img src="https://github-profile-trophy.vercel.app/?username=bagatata05&theme=darkhub&no-frame=true&no-bg=true&column=7&margin-w=8&margin-h=8" width="100%"/>
-
-</div>
-
-<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%"/>
-
 ## <img src="https://media.giphy.com/media/LnQjpWaON8nhr21vNW/giphy.gif" width="26"> &nbsp;`$ ps aux | grep repositories`
 
 <div align="center">
