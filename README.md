@@ -179,8 +179,6 @@
 | :-: | :------------------------------------------------------------------------- | :----------------------------------------------------------------------------------- | :-------------------------------------- | :---: |
 | 🎫  | [**MKB-supabase**](https://github.com/naphiertech/MKB-supabase)             | Rider Attendance Monitoring & Geofence System with AI facial recognition             | `TypeScript` `React` `Supabase` `TensorFlow` | ⭐ 1  |
 | 📦  | [**ASSETLINK-supabase**](https://github.com/naphiertech/ASSETLINK-supabase) | Enterprise asset management & tracking system built with Supabase backend            | `JavaScript` `Supabase` `Node.js`       | ⭐ 1  |
-| 🎬  | [**MovieStream**](https://github.com/naphiertech/MovieStream)               | Web video streaming platform & content player application                            | `TypeScript` `React` `Next.js`          | ⭐ 1  |
-| ⛩️  | [**napime**](https://github.com/naphiertech/napime)                         | Anime discovery, search & tracking web application                                   | `TypeScript` `React`                    | ⭐ 1  |
 | 🎨  | [**PortfolioInspired**](https://github.com/naphiertech/PortfolioInspired)   | Interactive developer portfolio design & showcase interface                          | `TypeScript` `React` `GSAP`             | ⭐ 1  |
 | 💼  | [**Naph2ndPortfolio**](https://github.com/naphiertech/Naph2ndPortfolio)     | Modern full-stack portfolio application with smooth micro-animations                 | `TypeScript` `Next.js` `Tailwind`       | ⭐ 1  |
 
