@@ -407,27 +407,100 @@ def formatter(query_type, difference, funct_return=False, whitespace=0):
     return funct_return
 
 
+def rest_get(url):
+    """GET GitHub REST API with token, falling back to unauthenticated public access if scoped token gets 403."""
+    base_headers = {'Accept': 'application/vnd.github+json', 'User-Agent': f'{USER_NAME}-readme'}
+    auth_headers = {**base_headers, **HEADERS} if TOKEN else base_headers
+    for attempt in range(4):
+        resp = requests.get(url, headers=auth_headers, timeout=30)
+        if resp.status_code == 403 and auth_headers is not base_headers:
+            auth_headers = base_headers
+            continue
+        if resp.status_code == 202 and attempt < 3:
+            time.sleep(2)
+            continue
+        return resp
+    return resp
+
+
+def collect_public_rest_stats():
+    """Fallback for GITHUB_TOKEN without a user PAT: computes public repo stats via REST API."""
+    user_resp = rest_get(f'https://api.github.com/users/{USER_NAME}')
+    user_resp.raise_for_status()
+    user_json = user_resp.json()
+    follower_data = int(user_json.get('followers', 0))
+
+    repos = []
+    page = 1
+    while True:
+        r = rest_get(f'https://api.github.com/users/{USER_NAME}/repos?per_page=100&type=owner&page={page}')
+        r.raise_for_status()
+        batch = r.json()
+        if not batch:
+            break
+        repos.extend(batch)
+        if len(batch) < 100:
+            break
+        page += 1
+
+    repo_data = len(repos)
+    contrib_data = repo_data
+    star_data = sum(int(r.get('stargazers_count', 0)) for r in repos)
+
+    loc_add, loc_del, commit_data = 0, 0, 0
+    target_login = USER_NAME.lower()
+    for repo in repos:
+        if repo.get('fork') or repo.get('size', 0) == 0:
+            continue
+        full_name = repo['full_name']
+        stats_resp = rest_get(f'https://api.github.com/repos/{full_name}/stats/contributors')
+        if stats_resp.status_code != 200 or not stats_resp.text.strip():
+            continue
+        contributors = stats_resp.json()
+        if not isinstance(contributors, list):
+            continue
+        for entry in contributors:
+            author = entry.get('author') or {}
+            if (author.get('login') or '').lower() == target_login:
+                commit_data += int(entry.get('total', 0))
+                for week in entry.get('weeks', []):
+                    loc_add += int(week.get('a', 0))
+                    loc_del += int(week.get('d', 0))
+
+    return commit_data, star_data, repo_data, contrib_data, follower_data, [loc_add, loc_del, loc_add - loc_del]
+
+
 if __name__ == '__main__':
     if not TOKEN:
         raise SystemExit('ACCESS_TOKEN or GITHUB_TOKEN environment variable is required.')
-    affiliations = ['OWNER', 'COLLABORATOR', 'ORGANIZATION_MEMBER'] if USING_PAT else ['OWNER']
     print('Calculation times:')
-    user_data, user_time = perf_counter(user_getter, USER_NAME)
-    OWNER_ID, acc_date = user_data
-    formatter('account data', user_time)
     age_data, age_time = perf_counter(daily_readme, BIRTHDAY)
     formatter('age calculation', age_time)
-    total_loc, loc_time = perf_counter(loc_query, affiliations, 7)
-    formatter('LOC (cached)', loc_time) if total_loc[-1] else formatter('LOC (no cache)', loc_time)
-    commit_data, commit_time = perf_counter(commit_counter, 7)
-    star_data, star_time = perf_counter(graph_repos_stars, 'stars', ['OWNER'])
-    repo_data, repo_time = perf_counter(graph_repos_stars, 'repos', ['OWNER'])
-    contrib_data, contrib_time = perf_counter(graph_repos_stars, 'repos', affiliations)
-    follower_data, follower_time = perf_counter(follower_getter, USER_NAME)
 
-    svg_overwrite('dark_mode.svg', age_data, commit_data, star_data, repo_data, contrib_data, follower_data, total_loc[:-1])
-    svg_overwrite('light_mode.svg', age_data, commit_data, star_data, repo_data, contrib_data, follower_data, total_loc[:-1])
+    if USING_PAT:
+        user_data, user_time = perf_counter(user_getter, USER_NAME)
+        OWNER_ID, acc_date = user_data
+        formatter('account data', user_time)
+        affiliations = ['OWNER', 'COLLABORATOR', 'ORGANIZATION_MEMBER']
+        total_loc, loc_time = perf_counter(loc_query, affiliations, 7)
+        formatter('LOC (cached)', loc_time) if total_loc[-1] else formatter('LOC (no cache)', loc_time)
+        commit_data, commit_time = perf_counter(commit_counter, 7)
+        star_data, star_time = perf_counter(graph_repos_stars, 'stars', ['OWNER'])
+        repo_data, repo_time = perf_counter(graph_repos_stars, 'repos', ['OWNER'])
+        contrib_data, contrib_time = perf_counter(graph_repos_stars, 'repos', affiliations)
+        follower_data, follower_time = perf_counter(follower_getter, USER_NAME)
+        loc_totals = total_loc[:-1]
+    else:
+        print('   No ACCESS_TOKEN secret found; using public REST API fallback.')
+        (commit_data, star_data, repo_data, contrib_data, follower_data, loc_totals), rest_time = perf_counter(
+            collect_public_rest_stats
+        )
+        formatter('public REST stats', rest_time)
 
-    print('Total GitHub GraphQL API calls:', '{:>3}'.format(sum(QUERY_COUNT.values())))
-    for funct_name, count in QUERY_COUNT.items():
-        print('{:<28}'.format('   ' + funct_name + ':'), '{:>6}'.format(count))
+    svg_overwrite('dark_mode.svg', age_data, commit_data, star_data, repo_data, contrib_data, follower_data, loc_totals)
+    svg_overwrite('light_mode.svg', age_data, commit_data, star_data, repo_data, contrib_data, follower_data, loc_totals)
+
+    if USING_PAT:
+        print('Total GitHub GraphQL API calls:', '{:>3}'.format(sum(QUERY_COUNT.values())))
+        for funct_name, count in QUERY_COUNT.items():
+            print('{:<28}'.format('   ' + funct_name + ':'), '{:>6}'.format(count))
