@@ -9,10 +9,12 @@ import hashlib
 # Update this to your exact birthday (YYYY, M, D) for the Uptime line
 BIRTHDAY = datetime.datetime(2005, 1, 1)
 
-# Fine-grained personal access token with All Repositories access:
+# Fine-grained personal access token (optional — falls back to GITHUB_TOKEN for public repos):
 # Account permissions: read:Followers, read:Starring, read:Watching
 # Repository permissions: read:Commit statuses, read:Contents, read:Metadata
-HEADERS = {'authorization': 'bearer ' + os.environ.get('ACCESS_TOKEN', '')}
+USING_PAT = bool(os.environ.get('ACCESS_TOKEN'))
+TOKEN = os.environ.get('ACCESS_TOKEN') or os.environ.get('GITHUB_TOKEN', '')
+HEADERS = {'authorization': 'bearer ' + TOKEN}
 USER_NAME = os.environ.get('USER_NAME', 'naphiertech')
 QUERY_COUNT = {
     'user_getter': 0,
@@ -74,28 +76,29 @@ def graph_commits(start_date, end_date):
 
 def graph_repos_stars(count_type, owner_affiliation, cursor=None, total_stars=0):
     query_count('graph_repos_stars')
-    query = '''
-    query ($owner_affiliation: [RepositoryAffiliation], $login: String!, $cursor: String) {
-        user(login: $login) {
-            repositories(first: 100, after: $cursor, ownerAffiliations: $owner_affiliation) {
+    privacy_arg = '' if USING_PAT else ', privacy: PUBLIC'
+    query = f'''
+    query ($owner_affiliation: [RepositoryAffiliation], $login: String!, $cursor: String) {{
+        user(login: $login) {{
+            repositories(first: 100, after: $cursor, ownerAffiliations: $owner_affiliation{privacy_arg}) {{
                 totalCount
-                edges {
-                    node {
-                        ... on Repository {
+                edges {{
+                    node {{
+                        ... on Repository {{
                             nameWithOwner
-                            stargazers {
+                            stargazers {{
                                 totalCount
-                            }
-                        }
-                    }
-                }
-                pageInfo {
+                            }}
+                        }}
+                    }}
+                }}
+                pageInfo {{
                     endCursor
                     hasNextPage
-                }
-            }
-        }
-    }'''
+                }}
+            }}
+        }}
+    }}'''
     variables = {'owner_affiliation': owner_affiliation, 'login': USER_NAME, 'cursor': cursor}
     request = simple_request(graph_repos_stars.__name__, query, variables)
     repos = request.json()['data']['user']['repositories']
@@ -196,33 +199,34 @@ def loc_query(owner_affiliation, comment_size=0, force_cache=False, cursor=None,
     if edges is None:
         edges = []
     query_count('loc_query')
-    query = '''
-    query ($owner_affiliation: [RepositoryAffiliation], $login: String!, $cursor: String) {
-        user(login: $login) {
-            repositories(first: 60, after: $cursor, ownerAffiliations: $owner_affiliation) {
-                edges {
-                    node {
-                        ... on Repository {
+    privacy_arg = '' if USING_PAT else ', privacy: PUBLIC'
+    query = f'''
+    query ($owner_affiliation: [RepositoryAffiliation], $login: String!, $cursor: String) {{
+        user(login: $login) {{
+            repositories(first: 60, after: $cursor, ownerAffiliations: $owner_affiliation{privacy_arg}) {{
+                edges {{
+                    node {{
+                        ... on Repository {{
                             nameWithOwner
-                            defaultBranchRef {
-                                target {
-                                    ... on Commit {
-                                        history {
+                            defaultBranchRef {{
+                                target {{
+                                    ... on Commit {{
+                                        history {{
                                             totalCount
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                pageInfo {
+                                        }}
+                                    }}
+                                }}
+                            }}
+                        }}
+                    }}
+                }}
+                pageInfo {{
                     endCursor
                     hasNextPage
-                }
-            }
-        }
-    }'''
+                }}
+            }}
+        }}
+    }}'''
     variables = {'owner_affiliation': owner_affiliation, 'login': USER_NAME, 'cursor': cursor}
     request = simple_request(loc_query.__name__, query, variables)
     repos = request.json()['data']['user']['repositories']
@@ -404,20 +408,21 @@ def formatter(query_type, difference, funct_return=False, whitespace=0):
 
 
 if __name__ == '__main__':
-    if not os.environ.get('ACCESS_TOKEN'):
-        raise SystemExit('ACCESS_TOKEN environment variable is required.')
+    if not TOKEN:
+        raise SystemExit('ACCESS_TOKEN or GITHUB_TOKEN environment variable is required.')
+    affiliations = ['OWNER', 'COLLABORATOR', 'ORGANIZATION_MEMBER'] if USING_PAT else ['OWNER']
     print('Calculation times:')
     user_data, user_time = perf_counter(user_getter, USER_NAME)
     OWNER_ID, acc_date = user_data
     formatter('account data', user_time)
     age_data, age_time = perf_counter(daily_readme, BIRTHDAY)
     formatter('age calculation', age_time)
-    total_loc, loc_time = perf_counter(loc_query, ['OWNER', 'COLLABORATOR', 'ORGANIZATION_MEMBER'], 7)
+    total_loc, loc_time = perf_counter(loc_query, affiliations, 7)
     formatter('LOC (cached)', loc_time) if total_loc[-1] else formatter('LOC (no cache)', loc_time)
     commit_data, commit_time = perf_counter(commit_counter, 7)
     star_data, star_time = perf_counter(graph_repos_stars, 'stars', ['OWNER'])
     repo_data, repo_time = perf_counter(graph_repos_stars, 'repos', ['OWNER'])
-    contrib_data, contrib_time = perf_counter(graph_repos_stars, 'repos', ['OWNER', 'COLLABORATOR', 'ORGANIZATION_MEMBER'])
+    contrib_data, contrib_time = perf_counter(graph_repos_stars, 'repos', affiliations)
     follower_data, follower_time = perf_counter(follower_getter, USER_NAME)
 
     svg_overwrite('dark_mode.svg', age_data, commit_data, star_data, repo_data, contrib_data, follower_data, total_loc[:-1])
